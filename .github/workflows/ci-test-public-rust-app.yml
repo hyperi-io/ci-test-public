@@ -1,0 +1,32 @@
+# Project:   ci-test-public
+# File:      .github/workflows/ci-test-public-rust-app.yml
+# Purpose:   Run the ci-test-public-rust-app scenario through hyperi-ci
+
+name: ci-test-public-rust-app
+
+"on":
+  push:
+    branches: ["**"]
+    paths:
+      - "scenarios/ci-test-public-rust-app/**"
+      - ".github/workflows/ci-test-public-rust-app.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scenarios/ci-test-public-rust-app/**"
+      - ".github/workflows/ci-test-public-rust-app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  packages: write
+  id-token: write
+
+jobs:
+  ci:
+    uses: hyperi-io/hyperi-ci/.github/workflows/rust-ci.yml@main
+    with:
+      project-dir: scenarios/ci-test-public-rust-app
+    secrets: inherit

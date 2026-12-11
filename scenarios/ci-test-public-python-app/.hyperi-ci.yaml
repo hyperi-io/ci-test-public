@@ -1,0 +1,31 @@
+# Project:   ci-test-public
+# File:      scenarios/ci-test-public-python-app/.hyperi-ci.yaml
+# Purpose:   The private ci-test-python-app, run from a public repo
+#
+# A public repo runs on GitHub-hosted runners, so this scenario catches image
+# drift there: the uv toolchain and the container build.
+
+language: python
+
+quality:
+  enabled: true
+
+test:
+  enabled: true
+
+build:
+  enabled: true
+  strategies:
+    - native
+
+release:
+  enabled: true
+  # No public registry upload: a fixture never ships to PyPI.
+  destinations:
+    python: false
+  container:
+    enabled: true
+    dockerfile: Dockerfile
+    platforms:
+      - linux/amd64
+      - linux/arm64

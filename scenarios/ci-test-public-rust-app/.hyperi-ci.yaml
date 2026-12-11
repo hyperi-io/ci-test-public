@@ -1,0 +1,39 @@
+# Project:   ci-test-public
+# File:      scenarios/ci-test-public-rust-app/.hyperi-ci.yaml
+# Purpose:   The private ci-test-rust-app, run from a public repo
+#
+# A public repo runs on GitHub-hosted runners, so this scenario catches image
+# drift there: librdkafka from apt and the aarch64 cross-compile.
+
+language: rust
+
+quality:
+  enabled: true
+  rust:
+    features:
+      - "default"
+
+test:
+  enabled: true
+  coverage: false
+
+build:
+  enabled: true
+  strategies:
+    - native
+  rust:
+    targets:
+      - x86_64-unknown-linux-gnu
+      - aarch64-unknown-linux-gnu
+
+release:
+  enabled: true
+  # No public registry upload: a fixture never ships to crates.io.
+  destinations:
+    cargo: false
+  container:
+    enabled: true
+    dockerfile: Dockerfile
+    platforms:
+      - linux/amd64
+      - linux/arm64
