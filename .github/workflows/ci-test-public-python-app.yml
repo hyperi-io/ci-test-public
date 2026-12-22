@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   ci:
-    uses: hyperi-io/hyperi-ci/.github/workflows/python-ci.yml@main
+    uses: hyperi-io/hyperi-ci/.github/workflows/python-ci.yml@fix/grippo-cooldown
     with:
       project-dir: scenarios/ci-test-public-python-app
     secrets: inherit
