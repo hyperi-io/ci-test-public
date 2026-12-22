@@ -14,11 +14,11 @@ description = "hyperi-ci E2E fixture: Rust app, container custom mode and native
 
 # Two deps deliberately chosen to mirror real DFE projects:
 #
-#   rdkafka (dynamic-linking) — links against librdkafka-dev installed
+#   rdkafka (dynamic-linking) -- links against librdkafka-dev installed
 #   from apt. Mirrors what dfe-loader actually does in production.
 #   The cmake-build feature would compile librdkafka from C source on
 #   every CI step (~3 min each, 4 steps per run); dynamic-linking
-#   skips that entirely and validates the apt → link path that the
+#   skips that entirely and validates the apt -> link path that the
 #   real DFE container build uses.
 #
 #   scalo -- validates that the standard logger/cli surface resolves at

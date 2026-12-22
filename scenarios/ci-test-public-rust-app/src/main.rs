@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 HYPERI PTY LIMITED
 
-//! ci-test-rust-app — Rust application variant for the hyperi-ci test
+//! ci-test-rust-app -- Rust application variant for the hyperi-ci test
 //! matrix. Exercises three things in one CI run:
 //!
 //! 1. Dynamic-linking against system librdkafka1 + aarch64 cross-compile
 //!    (rdkafka crate via the `dynamic-linking` feature). No cmake build
-//!    in CI — apt-installed librdkafka1 is the link target.
+//!    in CI -- apt-installed librdkafka1 is the link target.
 //! 2. The scalo install path -- proves the standard logger / cli
 //!    features resolve, link, and load at runtime.
-//! 3. The hyperi-ci container pipeline — runtime-only Dockerfile that
+//! 3. The hyperi-ci container pipeline -- runtime-only Dockerfile that
 //!    COPYs pre-built binaries from `dist/`, multi-arch buildx, GHCR
 //!    push (every artefact's destination is OSS; there is no longer a
 //!    `target` switch).

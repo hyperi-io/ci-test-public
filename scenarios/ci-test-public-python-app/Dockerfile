@@ -37,7 +37,7 @@ WORKDIR /home/appuser
 
 # Smoke check: the scalo ServiceApp `version` subcommand must exit 0
 HEALTHCHECK --interval=30s --timeout=3s --start-period=2s --retries=2 \
-    CMD ci-test-python-app version || exit 1
+    CMD ["ci-test-python-app", "version"]
 
 ENTRYPOINT ["ci-test-python-app"]
 CMD ["version"]

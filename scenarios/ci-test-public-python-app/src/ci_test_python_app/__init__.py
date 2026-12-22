@@ -3,8 +3,8 @@
 # Copyright: (c) 2026 HYPERI PTY LIMITED
 """Python application variant for the hyperi-ci test matrix.
 
-Console-script app with a Dockerfile — exercises hyperi-ci's container
-custom-mode build (Dockerfile detected → buildx → GHCR push).
+Console-script app with a Dockerfile -- exercises hyperi-ci's container
+custom-mode build (Dockerfile detected -> buildx -> GHCR push).
 """
 
 from __future__ import annotations

@@ -1,6 +1,6 @@
 # Project:   ci-test-rust-app
 # File:      Dockerfile
-# Purpose:   Runtime container image — consumes pre-built binary from
+# Purpose:   Runtime container image -- consumes pre-built binary from
 #            hyperi-ci's Build stage (dist/) instead of compiling
 #            from source. Mirrors dfe-loader's pattern.
 # License:   Apache-2.0
@@ -41,7 +41,7 @@ ARG TARGETARCH
 COPY dist/ci-test-rust-app-linux-${TARGETARCH} /usr/local/bin/ci-test-rust-app
 RUN chmod +x /usr/local/bin/ci-test-rust-app
 
-# Ubuntu 24.04 ships with a default `ubuntu` user at uid 1000 — remove
+# Ubuntu 24.04 ships with a default `ubuntu` user at uid 1000 -- remove
 # before adding our nonroot appuser.
 RUN userdel -r ubuntu 2>/dev/null || true \
     && useradd --create-home --uid 10001 appuser
@@ -49,6 +49,6 @@ RUN userdel -r ubuntu 2>/dev/null || true \
 USER appuser
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=2s --retries=2 \
-    CMD ci-test-rust-app || exit 1
+    CMD ["ci-test-rust-app"]
 
 ENTRYPOINT ["ci-test-rust-app"]
