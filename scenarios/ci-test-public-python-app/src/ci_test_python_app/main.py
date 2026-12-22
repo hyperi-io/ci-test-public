@@ -5,14 +5,14 @@
 
 Validates two parts of the hyperi-ci pipeline at once:
 
-1. The scalo dependency resolves at install time — the app is built on
+1. The scalo dependency resolves at install time -- the app is built on
    scalo's ``ServiceApp`` framework, so a missing dep fails immediately.
 2. The container build path picks up the Dockerfile (custom mode),
    pushes the resulting image to GHCR, and the image's ``ENTRYPOINT``
    actually runs (the HEALTHCHECK exercises the ``version`` subcommand).
 
 Built on ``scalo.cli.ServiceApp`` (scalo 2.29+), which provides the
-standard subcommands hyperi-ci depends on — in particular
+standard subcommands hyperi-ci depends on -- in particular
 ``generate-artefacts``, invoked by the CI generate stage as
 ``<app> generate-artefacts --output-dir ci-tmp``.
 """
@@ -39,7 +39,7 @@ class CiTestPythonApp(ServiceApp):
         return VersionInfo(self.name, __version__)
 
     def run_service(self, config: Any) -> None:
-        """Log a line and print the version — that's the whole service.
+        """Log a line and print the version -- that's the whole service.
 
         The service is intentionally trivial: it only needs to prove
         the binary boots, can resolve scalo at runtime, and emits a

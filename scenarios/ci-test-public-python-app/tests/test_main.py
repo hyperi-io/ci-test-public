@@ -13,10 +13,9 @@ from ci_test_python_app import __version__
 from ci_test_python_app.main import main
 
 
-def test_version_string_is_non_empty() -> None:
-    """__version__ is a non-empty string."""
-    assert isinstance(__version__, str)
-    assert __version__
+def test_version_is_dotted() -> None:
+    """__version__ has at least three dotted parts."""
+    assert len(__version__.split(".")) >= 3
 
 
 def test_help_output(capsys: pytest.CaptureFixture[str]) -> None:
@@ -56,7 +55,7 @@ def test_generate_artefacts_parses(
     """generate-artefacts is a recognised subcommand and exits 0.
 
     hyperi-ci's generate stage runs
-    ``<app> generate-artefacts --output-dir ci-tmp`` — the subcommand
+    ``<app> generate-artefacts --output-dir ci-tmp`` -- the subcommand
     comes from scalo's ServiceApp framework. With no deployment
     contract overridden it warns and exits 0.
     """
