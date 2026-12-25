@@ -12,9 +12,6 @@ name: ci-test-public-python-app
       - ".github/workflows/ci-test-public-python-app.yml"
   pull_request:
     branches: [main]
-    paths:
-      - "scenarios/ci-test-public-python-app/**"
-      - ".github/workflows/ci-test-public-python-app.yml"
   workflow_dispatch:
 
 permissions:
