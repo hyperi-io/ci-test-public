@@ -12,9 +12,6 @@ name: ci-test-public-rust-app
       - ".github/workflows/ci-test-public-rust-app.yml"
   pull_request:
     branches: [main]
-    paths:
-      - "scenarios/ci-test-public-rust-app/**"
-      - ".github/workflows/ci-test-public-rust-app.yml"
   workflow_dispatch:
 
 permissions:
