@@ -11,6 +11,7 @@ name = "ci-test-python-app"
 description = "hyperi-ci E2E fixture: Python app, container custom mode on GHCR"
 requires-python = ">=3.12"
 license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "HYPERI PTY LIMITED" }]
 dynamic = ["version"]
 
